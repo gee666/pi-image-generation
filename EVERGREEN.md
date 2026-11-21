@@ -58,4 +58,12 @@ until cleanup. Only image responses are mocked: no image charges or quality test
 Watch tool registration/dispatch and lifecycle ordering, resource discovery and
 skill commands, project trust/config paths, provider credential resolution and
 OAuth refresh, session branch/message formats, resizeImage, file mutation queues,
-and CLI JSON events/model selection. Tested against Pi 1.5.0.
+and CLI JSON events/model selection. Tested against Pi 1.6.0.
+
+Pi 1.6 compatibility: previews remain native image blocks; unsupported-image
+warnings, Kitty redraws, and overlay placement belong to Pi, not this extension.
+Conversation-model defaults, reasoning levels, and Codex maxTokens are host-owned;
+image requests retain explicit image model selection and independent credentials.
+Auth gating registers only this tool and never replaces the active tool list, so
+other extension/MCP tools remain available. The real-loader test checks retention
+of an unrelated tool with image generation both enabled and disabled.

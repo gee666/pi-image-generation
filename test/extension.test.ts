@@ -4,6 +4,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
 import { PNG } from "pngjs";
+import { Type } from "typebox";
 import {
   createAgentSession, createExtensionRuntime, DefaultResourceLoader, ExtensionRunner,
   ModelRegistry, ModelRuntime, SessionManager, SettingsManager,
@@ -260,6 +261,11 @@ test("real pi package loader gates tool and skill and registers the skill comman
     const loader = new DefaultResourceLoader({ cwd: root, agentDir: root, settingsManager: settings,
       extensionFactories: [pi => {
         commands = () => pi.getCommands();
+        pi.registerTool({
+          name: "unrelated_tool", label: "Unrelated tool", description: "Tool from another extension",
+          parameters: Type.Object({}),
+          async execute() { return { content: [{ type: "text", text: "ok" }], details: {} }; },
+        });
         pi.registerProvider("openai-dmitry", {
           baseUrl: "https://chatgpt.com/backend-api",
           api: "openai-codex-responses",
@@ -282,6 +288,7 @@ test("real pi package loader gates tool and skill and registers the skill comman
     try {
       await session.bindExtensions({});
       assert.equal(session.getAllTools().some(tool => tool.name === "image_gen"), enabled);
+      assert.ok(session.getActiveToolNames().includes("unrelated_tool"), "image auth gating retains other tools");
       assert.equal(loader.getSkills().skills.some(skill => skill.name === "imagegen"), enabled);
       assert.equal(commands().some(command => command.name === "skill:imagegen"), enabled);
       if (scenario === "alias" || scenario === "project-key") {

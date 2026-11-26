@@ -97,6 +97,20 @@ test("named subscription uses only the selected provider and delegates refresh t
   });
 });
 
+test("failed stored-command auth gates the selected provider without subscription fallback", async () => {
+  await auth({ "openai-codex": credential, openai: { type: "api_key", key: "!exit 1" } });
+  let configured = false;
+  const registry = { getProviderAuthStatus: (provider: string) => {
+    assert.equal(provider, "openai");
+    return { configured, source: "stored" as const };
+  } };
+  const settings = { provider: "openai" };
+  assert.equal(hasImageAuth(settings, registry), false);
+  // Pi owns /login command retries; the extension must not cache the failed status.
+  configured = true;
+  assert.equal(hasImageAuth(settings, registry), true);
+});
+
 test("explicit API key bypasses registry and named API provider uses pi auth resolution", async () => {
   await auth({ "openai-codex": credential });
   assert.deepEqual(await resolveImageAuth({ getProviderAuth: async () => assert.fail("must not resolve provider") }, { apiKey: "paid-key" }), { apiKey: "paid-key" });

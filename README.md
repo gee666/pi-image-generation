@@ -1,6 +1,6 @@
 # pi-image-generation
 
-Tested against Pi 1.6.1.
+Tested against Pi 1.7.0.
 
 ```sh
 pi install npm:oira666_pi-image-generation

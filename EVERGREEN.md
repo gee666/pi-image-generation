@@ -58,7 +58,12 @@ until cleanup. Only image responses are mocked: no image charges or quality test
 Watch tool registration/dispatch and lifecycle ordering, resource discovery and
 skill commands, project trust/config paths, provider credential resolution and
 OAuth refresh, session branch/message formats, resizeImage, file mutation queues,
-and CLI JSON events/model selection. Tested against Pi 1.6.1.
+and CLI JSON events/model selection. Tested against Pi 1.7.0.
+
+Pi 1.7.0 compatibility: `image_gen` makes direct OpenAI requests and does not
+use `models.generateImages()`, so Radius support, OpenRouter sizing options,
+and OpenRouter error/usage fixes do not change this tool. Pi's Kitty fix applies
+to the display of native preview blocks without extension changes.
 
 Pi 1.6.1 compatibility: named API-provider gating uses `configured`, not the
 presence of a `stored` source. Failed stored `!command` auth disables availability;

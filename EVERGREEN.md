@@ -58,7 +58,13 @@ until cleanup. Only image responses are mocked: no image charges or quality test
 Watch tool registration/dispatch and lifecycle ordering, resource discovery and
 skill commands, project trust/config paths, provider credential resolution and
 OAuth refresh, session branch/message formats, resizeImage, file mutation queues,
-and CLI JSON events/model selection. Tested against Pi 1.7.0.
+and CLI JSON events/model selection. Tested against Pi 1.8.0.
+
+Pi 1.8.0 compatibility: the OpenRouter image API split and codemode image session
+ID fix do not affect `image_gen`, which calls OpenAI endpoints directly. Pi owns
+repeat Codex login; the extension resolves the stored credential through Pi.
+`/tree` owns selection and summaries; recent-image lookup reads the resulting
+active branch via `getBranch()`, including user and custom message images.
 
 Pi 1.7.0 compatibility: `image_gen` makes direct OpenAI requests and does not
 use `models.generateImages()`, so Radius support, OpenRouter sizing options,

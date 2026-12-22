@@ -1,6 +1,6 @@
 # pi-image-generation
 
-Tested against Pi 1.8.0.
+Tested against Pi 1.11.0.
 
 ```sh
 pi install npm:oira666_pi-image-generation
@@ -70,7 +70,7 @@ TMPDIR="$PWD/tmp" npm test
 npm pack --dry-run --ignore-scripts
 ```
 
-`npm test` installs the direct Pi development dependency at `@latest` with install scripts disabled, then runs `npm run check` and the tests. Tests target only the latest npm Pi release. Before each release, update the tested version above and the Pi peer dependency baseline after all checks pass. No lint command is configured.
+`npm test` installs the direct Pi development dependency at `@latest` with install scripts disabled, then runs `npm run check` and the tests. Tests target only the latest npm Pi release. Before each release, update the tested version above after all checks pass. Raise the Pi peer dependency minimum only when the extension requires a newer Pi API. No lint command is configured.
 
 Tests use mocked image responses and real Pi resource loaders and tool contexts. They protect credential isolation, skill discovery, and generate/edit workflows, not artwork quality. They do not send live image requests or separately execute README snippets.
 

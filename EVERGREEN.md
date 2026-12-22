@@ -58,7 +58,14 @@ until cleanup. Only image responses are mocked: no image charges or quality test
 Watch tool registration/dispatch and lifecycle ordering, resource discovery and
 skill commands, project trust/config paths, provider credential resolution and
 OAuth refresh, session branch/message formats, resizeImage, file mutation queues,
-and CLI JSON events/model selection. Tested against Pi 1.8.0.
+and CLI JSON events/model selection. Tested against Pi 1.11.0.
+
+Pi 1.11.0 compatibility: typed image models, `imageModelOverrides`, and
+API-based routing apply to Pi's own model requests; `image_gen` still uses fixed
+OpenAI endpoints and explicit model IDs. The `read` tool's new source path is
+display text; recent references use image blocks or `image_gen`'s saved path,
+not that text. Pi owns auth checks and OAuth refresh across session replacement;
+the tool resolves auth through the current context at execution time.
 
 Pi 1.8.0 compatibility: the OpenRouter image API split and codemode image session
 ID fix do not affect `image_gen`, which calls OpenAI endpoints directly. Pi owns
